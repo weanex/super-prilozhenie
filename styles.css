@@ -1,0 +1,273 @@
+/* Общие сбросы и шрифты */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background: linear-gradient(145deg, #f5f7fc 0%, #e9eef4 100%);
+    min-height: 100vh;
+}
+
+/* ========= ЭКРАН ПРИВЕТСТВИЯ ========= */
+.welcome-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a2a3a 0%, #0f1a24 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(2px);
+}
+
+.welcome-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 3rem 2rem;
+    border-radius: 2rem;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    transition: transform 0.3s ease;
+}
+
+.welcome-card h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(120deg, #1e3c2c, #2b5e3b);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.welcome-card p {
+    color: #4a5568;
+    margin-bottom: 2rem;
+}
+
+.welcome-card input {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    transition: 0.2s;
+}
+
+.welcome-card input:focus {
+    outline: none;
+    border-color: #2b5e3b;
+    box-shadow: 0 0 0 3px rgba(43,94,59,0.2);
+}
+
+.welcome-card button {
+    background: #2b5e3b;
+    color: white;
+    border: none;
+    padding: 0.9rem 1.8rem;
+    border-radius: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+    font-size: 1rem;
+}
+
+.welcome-card button:hover {
+    background: #1e3c2c;
+    transform: translateY(-2px);
+}
+
+/* ========= ОСНОВНОЙ ИНТЕРФЕЙС ========= */
+.main-app {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Шапка */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(120deg, #1e3c2c, #3b6e4b);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.user-greeting {
+    font-size: 1.1rem;
+    color: #2d3748;
+    background: white;
+    padding: 0.4rem 1rem;
+    border-radius: 40px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Панель управления */
+.controls-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    align-items: center;
+}
+
+.search-box {
+    flex: 2;
+    min-width: 180px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.7rem 2.5rem 0.7rem 1rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+}
+
+.search-box span {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.6;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: #f8fafc;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+}
+
+.filter-group select {
+    border: none;
+    background: transparent;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 0.4rem;
+}
+
+/* Статистика */
+.stats-panel {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    color: #1a202c;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Сетка карточек (Главная манипуляция данными) */
+.artworks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.8rem;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.art-card {
+    background: white;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.art-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+}
+
+.art-card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #e2e8f0;
+    transition: 0.3s;
+}
+
+.art-card-info {
+    padding: 1rem;
+}
+
+.art-card-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    color: #1a202c;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.art-card-department {
+    font-size: 0.75rem;
+    color: #2b5e3b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.loading-spinner {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.2rem;
+    color: #2b5e3b;
+}
+
+@media (max-width: 680px) {
+    .controls-panel {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filter-group {
+        justify-content: space-between;
+    }
+}
