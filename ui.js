@@ -37,18 +37,18 @@ const UIManager = (() => {
         deptsCountSpan.textContent = stats.departments;
     }
 
-    //  функция обновления UI (фильтры + сортировка)
+    //  функция обновления UI 
     function refreshDisplay() {
         if (!currentArtworks.length) return;
         
         let filtered = [...currentArtworks];
-        // 1. Фильтр по категории
+        
         const selectedDept = categorySelect.value;
         filtered = DataProcessor.filterByDepartment(filtered, selectedDept);
-        // 2. Фильтр по поиску
+        
         const searchTerm = searchInput.value;
         filtered = DataProcessor.filterBySearch(filtered, searchTerm);
-        // 3. Сортировка
+        
         const sortType = sortSelect.value;
         filtered = DataProcessor.sortArtworks(filtered, sortType);
         
@@ -77,7 +77,7 @@ const UIManager = (() => {
     
     function showMainApp(name) {
         userName = name;
-        greetingSpan.textContent = `Привет, ${userName}!`;  // Требование №5
+        greetingSpan.textContent = `Привет, ${userName}!`;  
         welcomeScreen.classList.add('hidden');
         mainApp.classList.remove('hidden');
         loadAndInit(userName);
@@ -96,7 +96,7 @@ const UIManager = (() => {
             }
         });
         
-        // Автоподстановка имени из localStorage при повторном визите
+        
         const savedName = localStorage.getItem('artViewerName');
         if (savedName) {
             document.getElementById('user-name-input').value = savedName;

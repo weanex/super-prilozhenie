@@ -11,7 +11,7 @@ body {
     min-height: 100vh;
 }
 
-/* ========= ЭКРАН ПРИВЕТСТВИЯ ========= */
+/* ЭКРАН ПРИВЕТСТВИЯ */
 .welcome-screen {
     position: fixed;
     top: 0;
@@ -86,7 +86,7 @@ body {
     transform: translateY(-2px);
 }
 
-/* ========= ОСНОВНОЙ ИНТЕРФЕЙС ========= */
+/* ОСНОВНОЙ ИНТЕРФЕЙС */
 .main-app {
     max-width: 1400px;
     margin: 0 auto;
@@ -195,7 +195,7 @@ body {
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
-/* Сетка карточек (Главная манипуляция данными) */
+/* Сетка карточек */
 .artworks-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
